@@ -43,6 +43,23 @@ cp .env.sample .env
 # Edit .env and add your Hevy API key
 ```
 
+### Local quickstart (cette instance)
+
+```bash
+# À la racine de ce dossier
+corepack use pnpm@10.22.0   # déjà exécuté mais rejouable
+cp .env.sample .env         # contient HEVY_API_KEY=...
+pnpm install                # si besoin de réinstaller
+
+# Développement local
+pnpm run dev
+
+# Lancer via MCP stdio
+HEVY_API_KEY=... npx -y hevy-mcp
+```
+
+> L’environnement `.env` contient déjà la clé fournie par Hevy ; adapte-la si elle est régénérée dans l’interface développeur.
+
 ### Integration with Cursor
 
 To use this MCP server with Cursor, you need to update your `~/.cursor/mcp.json` file by adding the following configuration:
